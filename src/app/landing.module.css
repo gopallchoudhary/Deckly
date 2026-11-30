@@ -526,6 +526,84 @@
 	flex-wrap: wrap;
 }
 
+@keyframes settleIn {
+	from {
+		opacity: 0.72;
+		translate: 0 var(--enter-offset, 8px);
+	}
+
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:global(html):has(.page) {
+		scroll-behavior: smooth;
+	}
+
+	.hero :is(h1, .heroDescription, .heroActions, .preview) {
+		animation: settleIn 420ms ease-out var(--enter-delay, 0ms) both;
+	}
+
+	.heroDescription {
+		--enter-delay: 45ms;
+	}
+
+	.heroActions {
+		--enter-delay: 90ms;
+	}
+
+	.preview {
+		--enter-delay: 135ms;
+		--enter-offset: 12px;
+	}
+
+	.pill,
+	.menuTrigger,
+	.mobileLinks a,
+	.question summary {
+		transition: background-color 160ms ease, border-color 160ms ease;
+	}
+
+	.pill svg {
+		transition: translate 180ms ease-out;
+	}
+
+	.pill:active svg {
+		translate: 1px 0;
+	}
+
+	.question summary svg {
+		transition: transform 180ms ease-out;
+	}
+
+	.question[open] p,
+	.mobileNav[open] .mobileLinks {
+		--enter-offset: -4px;
+		animation: settleIn 180ms ease-out;
+	}
+
+	@supports (animation-timeline: view()) and (animation-range: entry 0% entry 60%) {
+		:is(.section h2, .step, .plan, .questions) {
+			animation: settleIn linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.pill:hover svg {
+		translate: 3px 0;
+	}
+
+	.secondary:hover svg {
+		translate: 0 3px;
+	}
+}
+
 @media (max-width: 1023px) {
 	.headerInner {
 		display: flex;
